@@ -1,0 +1,52 @@
+:root{
+  --fc26-black: #0B0B0B;
+  --fc26-dark: #151515;
+  --fc26-dark-light: #1E1E1E;
+
+  --fc26-gold: #D4AF37;
+  --fc26-gold-hover: #E6C45A;
+
+  --fc26-white: #FFFFFF;
+  --fc26-gray: #B8B8B8;
+}
+
+body{
+  margin:0;
+  background-color: var(--fc26-dark);
+  color: var(--fc26-white);
+  font-family: Inter, Arial, sans-serif;
+}
+
+.page-title{
+  font-weight:700;
+  color: var(--fc26-gold);
+}
+
+.fc26-link{
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  width:100%;
+
+  padding:12px;
+
+  color:white;
+  text-decoration:none;
+
+  border-radius:10px;
+
+  margin-bottom:8px;
+
+  transition:.3s;
+}
+
+.fc26-link:hover{
+  background:#D4AF37;
+  color:black;
+}
+
+.fc26-link.active{
+  background:#D4AF37;
+  color:black;
+}
