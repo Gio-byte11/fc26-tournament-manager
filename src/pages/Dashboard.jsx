@@ -18,11 +18,14 @@ import {
 }
 from "../services/knockoutService";
 
-
-
+import useAdmin
+from "../hooks/useAdmin";
 
 
 function Dashboard() {
+
+  const isAdmin =
+           useAdmin();
 
   const [participants,
     setParticipants] =
@@ -265,14 +268,19 @@ function Dashboard() {
           </div>
 
         </div>
-           <button
-  className="
-  btn
-  btn-danger"
-  onClick={handleReset}
->
-  🗑 Reiniciar FC26
-</button>     
+
+  {
+    isAdmin && (
+      <button
+                className="
+                btn
+                btn-danger"
+                onClick={handleReset}
+              >
+                🗑 Reiniciar FC26
+      </button>  
+    )
+}   
       </div>
 
     </div>

@@ -14,7 +14,13 @@ import {
   createKnockoutMatch,
 } from "../services/knockoutService";
 
+import useAdmin
+from "../hooks/useAdmin";
+
 function Knockout() {
+
+   const isAdmin =
+          useAdmin();
 
   const [draws, setDraws] =
     useState([]);
@@ -685,18 +691,23 @@ if (existingMatch) {
 
 </div>
 
-<button
-  className="btn btn-sm"
-  style={{
-    background:"#D4AF37",
-    color:"#000",
-  }}
-  onClick={() =>
-    saveQuarterFinal(game)
-  }
->
-  Guardar
-</button>
+
+{
+   isAdmin && (
+      <button
+        className="btn btn-sm"
+        style={{
+          background:"#D4AF37",
+          color:"#000",
+        }}
+        onClick={() =>
+          saveQuarterFinal(game)
+        }
+      >
+        Guardar
+      </button>
+   )
+}
 
 
 
@@ -824,6 +835,8 @@ if (existingMatch) {
 
       </div>
 
+{
+   isAdmin && (
       <button
         className="btn btn-sm"
         style={{
@@ -840,6 +853,8 @@ if (existingMatch) {
       >
         Guardar
       </button>
+   )
+}
 
     </div>
 
@@ -935,6 +950,8 @@ if (existingMatch) {
 
   <div className="text-center mt-3">
 
+  {
+   isAdmin && (
     <button
       className="btn"
       style={{
@@ -951,6 +968,8 @@ if (existingMatch) {
     >
       Guardar Final
     </button>
+   )
+}
 
   </div>
 
@@ -1039,6 +1058,9 @@ if (existingMatch) {
 
     <div className="text-center mt-3">
 
+      
+  {
+   isAdmin && (
       <button
         className="btn"
         style={{
@@ -1055,6 +1077,8 @@ if (existingMatch) {
       >
         Guardar Resultado
       </button>
+   )
+}
 
     </div>
 

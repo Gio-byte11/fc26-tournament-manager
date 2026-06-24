@@ -9,6 +9,7 @@ import {
   FaMedal,
   FaTv,
   FaTrophy,
+  FaCalendarAlt,
 } from "react-icons/fa";
 
 function Sidebar({ collapsed }) {
@@ -33,6 +34,11 @@ function Sidebar({ collapsed }) {
       name: "Grupos",
       icon: <FaLayerGroup />,
       path: "/groups",
+    },
+    {
+      name: "Calendario",
+      icon: <FaCalendarAlt />,
+      path: "/calendar",
     },
     {
       name: "Resultados",

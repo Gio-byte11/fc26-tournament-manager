@@ -7,7 +7,14 @@ import {
   removeParticipant,
 } from "../services/participantsService";
 
+import useAdmin
+from "../hooks/useAdmin";
+
 function Participants() {
+
+  const isAdmin =
+          useAdmin();
+
   const [participants, setParticipants] = useState([]);
   const [name, setName] = useState("");
 
@@ -76,7 +83,8 @@ function Participants() {
             {participants.length}/16 Participantes
           </span>
         </div>
-
+      {
+       isAdmin && (
         <button
           className="btn"
           style={{
@@ -88,6 +96,9 @@ function Participants() {
         >
           <FaPlus /> Agregar
         </button>
+       )
+      }
+
       </div>
 
       <div
@@ -131,22 +142,31 @@ function Participants() {
                     </td>
 
                     <td>
-                      <button
-                        className="btn btn-warning btn-sm me-2"
-                      >
-                        <FaEdit />
-                      </button>
 
-                      <button
-                        className="btn btn-danger btn-sm"
-                        onClick={() =>
-                          deleteParticipant(
-                            participant.id
-                          )
-                        }
-                      >
-                        <FaTrash />
-                      </button>
+                      {
+                        isAdmin && (
+                          <button
+                            className="btn btn-warning btn-sm me-2"
+                          >
+                            <FaEdit />
+                          </button>
+                        )
+                      }
+
+                      {
+                        isAdmin && (
+                            <button
+                              className="btn btn-danger btn-sm"
+                              onClick={() =>
+                                deleteParticipant(
+                                  participant.id
+                                )
+                              }
+                            >
+                              <FaTrash />
+                            </button>
+                        )
+                      }
                     </td>
                   </tr>
                 )

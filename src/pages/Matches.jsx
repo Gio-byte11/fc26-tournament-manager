@@ -8,7 +8,14 @@ import {
   removeMatch,
 } from "../services/matchesService";
 
+import useAdmin
+from "../hooks/useAdmin";
+
 function Matches() {
+
+  const isAdmin =
+          useAdmin();
+
   const [draws, setDraws] = useState([]);
   const [matches, setMatches] = useState([]);
 
@@ -229,6 +236,8 @@ function Matches() {
             </div>
 
             <div className="col-md-1">
+          {
+            isAdmin && (
               <button
                 className="btn w-100"
                 style={{
@@ -241,6 +250,8 @@ function Matches() {
               >
                 +
               </button>
+            )
+          }
             </div>
           </div>
         </div>
@@ -305,18 +316,23 @@ function Matches() {
                   </td>
 
                   <td>
-                    <button
-                      className="btn btn-danger btn-sm"
-                      onClick={async () => {
-                        await removeMatch(
-                          match.id
-                        );
 
-                        await loadMatches();
-                      }}
-                    >
-                      Eliminar
-                    </button>
+                  {
+                    isAdmin && (
+                      <button
+                        className="btn btn-danger btn-sm"
+                        onClick={async () => {
+                          await removeMatch(
+                            match.id
+                          );
+
+                          await loadMatches();
+                        }}
+                      >
+                        Eliminar
+                      </button>
+                    )
+                  }
                   </td>
                 </tr>
               ))}

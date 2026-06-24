@@ -1,6 +1,19 @@
 import { FaBars } from "react-icons/fa";
 
+import { logout } from "../../services/authService";
+
 function Navbar({ collapsed, setCollapsed }) {
+
+  const handleLogout =
+    async () => {
+
+      await logout();
+
+      window.location =
+        "/login";
+
+    };
+
   return (
     <div className="fc26-navbar">
 
@@ -31,7 +44,15 @@ function Navbar({ collapsed, setCollapsed }) {
         >
           🏆 Primera Edición
         </span>
+        
       </div>
+    
+      <button
+        className="btn btn-outline-light"
+        onClick={handleLogout}
+      >
+        Cerrar Sesión
+      </button>
 
     </div>
   );

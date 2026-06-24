@@ -9,11 +9,32 @@ import "./styles/theme.css";
 
 import "./styles/layout.css";
 
+import {BrowserRouter,} from "react-router-dom";
 
 import App from "./App";
 
-ReactDOM.createRoot(document.getElementById("root")).render(
+import {
+  AuthProvider
+} from "./context/AuthContext";
+
+ReactDOM.createRoot(
+  document.getElementById(
+    "root"
+  )
+).render(
+
   <React.StrictMode>
-    <App />
+
+    <AuthProvider>
+
+      <BrowserRouter>
+
+        <App />
+
+      </BrowserRouter>
+
+    </AuthProvider>
+
   </React.StrictMode>
+
 );

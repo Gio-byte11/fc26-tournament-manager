@@ -13,10 +13,14 @@ import {
 
 import { pots } from "../data/pots";
 
+import useAdmin
+from "../hooks/useAdmin";
+
 
 function Draw() {
 
-  // 👇 AQUÍ VAN LOS useState
+ const isAdmin =
+         useAdmin();
 
   const [participants, setParticipants] =
     useState([]);
@@ -232,16 +236,20 @@ const loadDraws =
 
       <div className="col-md-2">
 
-        <button
-          className="btn w-100"
-          style={{
-            background:"#D4AF37",
-            color:"#000",
-          }}
-          onClick={assignTeam}
-        >
-          Asignar
-        </button>
+      {
+        isAdmin && (
+          <button
+            className="btn w-100"
+            style={{
+              background:"#D4AF37",
+              color:"#000",
+            }}
+            onClick={assignTeam}
+          >
+            Asignar
+          </button>
+        )
+      }
 
       </div>
 
